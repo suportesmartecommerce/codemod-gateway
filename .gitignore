@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+var/
+*.log
+
+# private bundle checked out locally for testing, never commit it
+codemod_gateway_internal/
+internal/
+
+.idea/
+.vscode/
+.DS_Store

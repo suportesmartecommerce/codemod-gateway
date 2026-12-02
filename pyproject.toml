@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codemod-gateway"
+version = "1.0.0"
+description = "A guarded gateway for introducing LLM-based code generation into enterprise codebase migrations safely."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "codemod-gateway maintainers" }]
+dependencies = [
+  "fastapi>=0.110",
+  "pydantic>=2.6",
+  "jsonschema>=4.21",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+server = ["uvicorn[standard]>=0.29"]
+dev = ["pytest>=8.0", "ruff>=0.4", "uvicorn[standard]>=0.29"]
+
+[project.scripts]
+codemod-eval-gate = "codemod_gateway.cli:eval_gate_main"
+codemod-rollout-report = "codemod_gateway.cli:rollout_report_main"
+codemod-review-exception = "codemod_gateway.cli:review_exception_main"
+
+# Private implementations (prompt structures, live evaluation harness) are
+# shipped in a separate, private package and discovered through this group.
+# The public repository only declares the reference implementations.
+[project.entry-points."codemod_gateway.providers"]
+reference = "codemod_gateway.providers.reference:ReferenceBundle"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codemod_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF012"]

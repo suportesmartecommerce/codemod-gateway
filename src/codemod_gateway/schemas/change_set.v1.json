@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codemod-gateway/schemas/change_set.v1.json",
+  "title": "ChangeSet v1",
+  "description": "Contract every model output must satisfy before it can leave the gateway. Enforced outside the model layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "summary", "changes"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": { "$ref": "#/$defs/fileChange" }
+    },
+    "test_plan": { "type": "string", "maxLength": 2000 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "$defs": {
+    "fileChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "action", "content"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]*$"
+        },
+        "action": { "enum": ["create", "modify", "delete"] },
+        "language": { "type": "string", "maxLength": 32 },
+        "content": { "type": "string", "maxLength": 200000 }
+      }
+    }
+  }
+}

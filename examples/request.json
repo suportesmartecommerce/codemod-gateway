@@ -1,0 +1,9 @@
+{
+  "team": "payments-platform",
+  "developer": "j.souza",
+  "source_path": "src/payments/refunds.py",
+  "source_code": "from flask import Blueprint, request\n\nbp = Blueprint('refunds', __name__)\n\n@bp.route('/refunds', methods=['POST'])\ndef create_refund():\n    data = request.get_json()\n    return {'id': data['id']}, 201\n",
+  "source_stack": "python3.8/flask",
+  "target_stack": "python3.12/fastapi",
+  "instructions": "Keep the URL and status code."
+}

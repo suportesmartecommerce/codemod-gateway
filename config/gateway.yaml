@@ -1,0 +1,44 @@
+# Gateway config used for local dev and CI.
+# Prod overrides live in the deploy repo (provider_bundle: internal, real model, etc).
+
+provider_bundle: reference
+
+model:
+  kind: demo            # demo | anthropic
+  name: claude-sonnet-5-5
+  max_tokens: 4096
+
+prompt:
+  # Pinned since INC-0001. Don't bump this without a green eval run on the
+  # internal harness, see docs/incidents/INC-0001-json-schema-hallucination.md
+  pinned_version: ref-1
+  pin_reason: INC-0001
+
+generation:
+  max_attempts: 2
+
+pilot:
+  enabled: true
+  teams:
+    - payments-platform
+    - checkout-web
+    - ledger-core
+
+policy:
+  max_changes: 20
+  allowed_path_prefixes: [src/, tests/, lib/, app/]
+  forbidden_path_prefixes: [.github/, infra/, deploy/, secrets/, eval/, prompts/]
+  allow_delete: false
+  scan_for_secrets: true
+
+alerts:
+  window: 50
+  max_malformed_rate: 0.02
+  min_samples: 20
+  cooldown_s: 300
+  webhook_url_env: CODEMOD_ALERT_WEBHOOK
+
+telemetry:
+  events_path: var/events.jsonl
+
+exceptions_path: config/exceptions.yaml
