@@ -1,0 +1,17 @@
+# Approved exception grants. Every entry needs a review record
+# (see docs/governance/exception-process.md) and an expiry date.
+#
+# Only overrides supported by PolicyConfig.with_overrides are accepted:
+#   max_changes, allowed_path_prefixes, allow_delete
+
+grants:
+  - id: EXC-003
+    team: ledger-core
+    approved_by: allan
+    expires: 2027-03-01
+    reason: >
+      Batch migration of the reconciliation jobs touches ~35 files per module.
+      Team had 0 malformed outputs over 600+ requests at review time.
+    overrides:
+      max_changes: 40
+      allowed_path_prefixes: [src/, tests/, jobs/]

@@ -1,0 +1,46 @@
+name: API exception request
+description: Ask for something the public gateway API doesn't allow today
+title: "[exception] <team>: <short description>"
+labels: ["exception-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read docs/governance/exception-process.md first. Requests are checked against
+        your team's pilot data, security risk, and impact on the evaluation harness.
+        Access to prompt templates, the harness or raw model output is never granted.
+  - type: input
+    id: team
+    attributes:
+      label: Team
+      placeholder: checkout-web
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What are you migrating and what blocks you?
+    validations:
+      required: true
+  - type: textarea
+    id: overrides
+    attributes:
+      label: Overrides requested (YAML)
+      render: yaml
+      placeholder: |
+        allowed_path_prefixes: [src/, tests/, web/]
+        max_changes: 30
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Data classification of the code
+      options: [public, internal, confidential, restricted]
+    validations:
+      required: true
+  - type: input
+    id: duration
+    attributes:
+      label: Duration (days)
+      value: "90"

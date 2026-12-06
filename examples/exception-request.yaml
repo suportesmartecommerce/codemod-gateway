@@ -1,0 +1,11 @@
+id: EXC-007
+team: checkout-web
+requested_by: m.oliveira
+capability: policy_override
+use_case: >
+  Migrating the legacy storefront templates lives under web/, which is not in
+  the default allowed prefixes.
+overrides:
+  allowed_path_prefixes: [src/, tests/, web/]
+data_classification: internal
+duration_days: 60
